@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía - Base de Datos Académico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 5px solid #fdbb2d;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        
+        .university {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fdbb2d;
+            margin-bottom: 10px;
+        }
+        
+        .info-section {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background: #4a6491;
+            color: white;
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+            margin: -20px -20px 20px -20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .person-card {
+            background: linear-gradient(to bottom right, #e3f2fd, #bbdefb);
+            text-align: center;
+        }
+        
+        .person-card h3 {
+            color: #1565c0;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .person-card p {
+            margin-bottom: 10px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+        }
+        
+        .procedure-card {
+            background: #f5f5f5;
+        }
+        
+        .procedure-code {
+            background: #2c3e50;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .database-card {
+            background: linear-gradient(to bottom right, #e8f5e9, #c8e6c9);
+        }
+        
+        .table-schema {
+            margin-top: 15px;
+        }
+        
+        .table-name {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 15px 0 5px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #a5d6a7;
+        }
+        
+        .table-columns {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            background: #f1f8e9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-top: 5px solid #fdbb2d;
+        }
+        
+        .highlight {
+            color: #fdbb2d;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .info-section {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Base de Datos Académico</h1>
+            <div class="subtitle">Sistema de Gestión Universitaria</div>
+            <div class="university">Universidad Andina del Cusco</div>
+            <div class="subtitle">Infografía sobre Base de Datos Académico y Procedimientos Almacenados</div>
+        </header>
+        
+        <div class="info-section">
+            <div class="card person-card">
+                <div class="card-header">Información del Proyecto</div>
+                <h3>Desarrollador</h3>
+                <p><strong>Huaman Sanchez Rivaldo (SM)</strong></p>
+                <p>Alumno (100%)</p>
+                <p>Especialista en Base de Datos y SQL Server</p>
+                
+                <h3>Docente del Curso</h3>
+                <p><strong>Hugo Espetia Huamanga</strong></p>
+                <p>Modelado de Base de Datos</p>
+                
+                <h3>Ubicación y Fecha</h3>
+                <p>Cusco - Perú, 2025</p>
+            </div>
+            
+            <div class="card database-card">
+                <div class="card-header">Estructura de la Base de Datos</div>
+                <p>El sistema académico está compuesto por las siguientes tablas:</p>
+                
+                <div class="table-schema">
+                    <div class="table-name">TAlumno</div>
+                    <div class="table-columns">
+                        CodAlumno (CHAR(5), PK)<br>
+                        Nombres (VARCHAR)<br>
+                        APaterno (VARCHAR)<br>
+                        AMaterno (VARCHAR)<br>
+                        CodCarrera (CHAR(3), FK)
+                    </div>
+                    
+                    <div class="table-name">TDocente</div>
+                    <div class="table-columns">
+                        CodDocente (CHAR(3), PK)<br>
+                        Nombres (VARCHAR)<br>
+                        APaterno (VARCHAR)<br>
+                        AMaterno (VARCHAR)
+                    </div>
+                    
+                    <div class="table-name">TAsignatura</div>
+                    <div class="table-columns">
+                        CodAsignatura (CHAR(3), PK)<br>
+                        Asignatura (VARCHAR)<br>
+                        CodRequisito (CHAR(3), FK)
+                    </div>
+                    
+                    <div class="table-name">TCarrera</div>
+                    <div class="table-columns">
+                        CodCarrera (CHAR(3), PK)<br>
+                        Carrera (VARCHAR)
+                    </div>
+                    
+                    <div class="table-name">TNotas</div>
+                    <div class="table-columns">
+                        CodAlumno (CHAR(5), FK)<br>
+                        CodAsignatura (CHAR(3), FK)<br>
+                        Semestre (VARCHAR(20))<br>
+                        NotaFinal (DECIMAL(4,2))
+                    </div>
+                    
+                    <div class="table-name">TCarga</div>
+                    <div class="table-columns">
+                        IdCarga (INT, PK)<br>
+                        CodDocente (CHAR(3), FK)<br>
+                        CodAsignatura (CHAR(3), FK)<br>
+                        Semestre (VARCHAR(20))
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <div class="card procedure-card">
+                <div class="card-header">Procedimiento 1: ObtenerAsignaturasSinRequisitos</div>
+                <p>Devuelve todas las asignaturas que no tienen requisitos previos.</p>
+                <div class="procedure-code">CREATE OR ALTER PROCEDURE ObtenerAsignaturasSinRequisitos
+AS
+BEGIN
+    SELECT CodAsignatura, Asignatura
+    FROM TAsignatura
+    WHERE CodRequisito IS NULL;
+END;
+GO</div>
+            </div>
+            
+            <div class="card procedure-card">
+                <div class="card-header">Procedimiento 2: ActualizarNotaFinal</div>
+                <p>Actualiza la nota final de un alumno en una asignatura específica.</p>
+                <div class="procedure-code">CREATE OR ALTER PROCEDURE ActualizarNotaFinal
+    @CodAlumno CHAR(5),
+    @CodAsignatura CHAR(3),
+    @Semestre VARCHAR(20),
+    @NuevaNotaFinal DECIMAL(4,2)
+AS
+BEGIN
+    UPDATE TNotas
+    SET NotaFinal = @NuevaNotaFinal
+    WHERE CodAlumno = @CodAlumno
+      AND CodAsignatura = @CodAsignatura
+      AND Semestre = @Semestre;
+    PRINT '✅ Nota actualizada correctamente.';
+END;
+GO</div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <div class="card procedure-card">
+                <div class="card-header">Procedimiento 3: InsertarNuevaCarga</div>
+                <p>Inserta una nueva carga académica verificando que no exista duplicación.</p>
+                <div class="procedure-code">CREATE OR ALTER PROCEDURE InsertarNuevaCarga
+    @IdCarga INT,
+    @CodDocente CHAR(3),
+    @CodAsignatura CHAR(3),
+    @Semestre VARCHAR(20)
+AS
+BEGIN
+    IF EXISTS (SELECT 1 FROM TCarga WHERE IdCarga = @IdCarga)
+        PRINT '⚠️ Ya existe una carga con ese ID.';
+    ELSE
+    BEGIN
+        INSERT INTO TCarga (IdCarga, CodDocente, CodAsignatura, Semestre)
+        VALUES (@IdCarga, @CodDocente, @CodAsignatura, @Semestre);
+        PRINT '✅ Nueva carga insertada correctamente.';
+    END
+END;
+GO</div>
+            </div>
+            
+            <div class="card procedure-card">
+                <div class="card-header">Procedimiento 4: ListarDocentesPorNumeroAsignaturas</div>
+                <p>Lista a los docentes ordenados por el número de asignaturas que imparten.</p>
+                <div class="procedure-code">CREATE OR ALTER PROCEDURE ListarDocentesPorNumeroAsignaturas
+AS
+BEGIN
+    SELECT D.CodDocente,
+           D.APaterno + ' ' + D.AMaterno + ' ' + D.Nombres AS NombreCompleto,
+           COUNT(C.CodAsignatura) AS NumeroAsignaturas
+    FROM TDocente D
+    INNER JOIN TCarga C ON D.CodDocente = C.CodDocente
+    GROUP BY D.CodDocente, D.APaterno, D.AMaterno, D.Nombres
+    ORDER BY NumeroAsignaturas DESC;
+END;
+GO</div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <div class="card procedure-card">
+                <div class="card-header">Procedimiento 5: ObtenerAlumnosNotasSuperioresPromedio</div>
+                <p>Obtiene los alumnos con notas superiores al promedio de una asignatura.</p>
+                <div class="procedure-code">CREATE OR ALTER PROCEDURE ObtenerAlumnosNotasSuperioresPromedio
+    @CodAsignatura CHAR(3),
+    @Semestre VARCHAR(20)
+AS
+BEGIN
+    DECLARE @Promedio DECIMAL(4,2);
+
+    SELECT @Promedio = AVG(NotaFinal)
+    FROM TNotas
+    WHERE CodAsignatura = @CodAsignatura AND Semestre = @Semestre;
+
+    SELECT N.CodAlumno,
+           A.Nombres + ' ' + A.APaterno + ' ' + A.AMaterno AS NombreCompleto,
+           N.NotaFinal,
+           @Promedio AS PromedioGeneral
+    FROM TNotas N
+    INNER JOIN TAlumno A ON N.CodAlumno = A.CodAlumno
+    WHERE N.CodAsignatura = @CodAsignatura
+      AND N.Semestre = @Semestre
+      AND N.NotaFinal > @Promedio;
+END;
+GO</div>
+            </div>
+            
+            <div class="card procedure-card">
+                <div class="card-header">Procedimiento 6: ListarAsignaturasConRequisitos</div>
+                <p>Lista todas las asignaturas mostrando sus requisitos correspondientes.</p>
+                <div class="procedure-code">CREATE OR ALTER PROCEDURE ListarAsignaturasConRequisitos
+AS
+BEGIN
+    SELECT A.CodAsignatura, 
+           A.Asignatura,
+           ISNULL(R.Asignatura, 'Sin requisito') AS Requisito
+    FROM TAsignatura A
+    LEFT JOIN TAsignatura R ON A.CodRequisito = R.CodAsignatura;
+END;
+GO</div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <div class="card procedure-card">
+                <div class="card-header">Procedimiento 7: ObtenerAlumnosPorRangoNotas</div>
+                <p>Obtiene alumnos cuyas notas se encuentran dentro de un rango específico.</p>
+                <div class="procedure-code">CREATE OR ALTER PROCEDURE ObtenerAlumnosPorRangoNotas
+    @NotaMinima DECIMAL(4,2),
+    @NotaMaxima DECIMAL(4,2)
+AS
+BEGIN
+    SELECT DISTINCT A.CodAlumno,
+           A.Nombres + ' ' + A.APaterno + ' ' + A.AMaterno AS NombreCompleto,
+           N.NotaFinal
+    FROM TAlumno A
+    INNER JOIN TNotas N ON A.CodAlumno = N.CodAlumno
+    WHERE N.NotaFinal BETWEEN @NotaMinima AND @NotaMaxima
+    ORDER BY N.NotaFinal DESC;
+END;
+GO</div>
+            </div>
+            
+            <div class="card procedure-card">
+                <div class="card-header">Procedimiento 8: CalcularPromedioNotasPorCarrera</div>
+                <p>Calcula el promedio de notas por carrera en un semestre específico.</p>
+                <div class="procedure-code">CREATE OR ALTER PROCEDURE CalcularPromedioNotasPorCarrera
+    @CodCarrera CHAR(3),
+    @Semestre VARCHAR(20)
+AS
+BEGIN
+    SELECT C.Carrera,
+           AVG(N.NotaFinal) AS PromedioCarrera
+    FROM TNotas N
+    INNER JOIN TAlumno A ON N.CodAlumno = A.CodAlumno
+    INNER JOIN TCarrera C ON A.CodCarrera = C.CodCarrera
+    WHERE A.CodCarrera = @CodCarrera AND N.Semestre = @Semestre
+    GROUP BY C.Carrera;
+END;
+GO</div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <div class="card procedure-card">
+                <div class="card-header">Procedimiento 9: ListarAlumnosAsignaturasAprobadasDesaprobadas</div>
+                <p>Lista el estado (aprobado/desaprobado) de los alumnos por asignatura.</p>
+                <div class="procedure-code">CREATE OR ALTER PROCEDURE ListarAlumnosAsignaturasAprobadasDesaprobadas
+    @Semestre VARCHAR(20)
+AS
+BEGIN
+    SELECT A.CodAlumno,
+           A.Nombres + ' ' + A.APaterno + ' ' + A.AMaterno AS NombreCompleto,
+           S.Asignatura,
+           CASE WHEN N.NotaFinal >= 11 THEN 'Aprobado' ELSE 'Desaprobado' END AS Estado,
+           N.NotaFinal
+    FROM TNotas N
+    INNER JOIN TAlumno A ON N.CodAlumno = A.CodAlumno
+    INNER JOIN TAsignatura S ON N.CodAsignatura = S.CodAsignatura
+    WHERE N.Semestre = @Semestre
+    ORDER BY NombreCompleto;
+END;
+GO</div>
+            </div>
+            
+            <div class="card procedure-card">
+                <div class="card-header">Procedimiento 10: EliminarAlumnoConNotas</div>
+                <p>Elimina un alumno y todas sus notas asociadas.</p>
+                <div class="procedure-code">CREATE OR ALTER PROCEDURE EliminarAlumnoConNotas
+    @CodAlumno CHAR(5)
+AS
+BEGIN
+    DELETE FROM TNotas WHERE CodAlumno = @CodAlumno;
+    DELETE FROM TAlumno WHERE CodAlumno = @CodAlumno;
+    PRINT '✅ Alumno y sus notas eliminados correctamente.';
+END;
+GO</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><span class="highlight">© 2025 - Facultad de Ingeniería y Arquitectura</span> - Todos los derechos reservados</p>
+            <p>Infografía sobre Base de Datos Académico y Procedimientos Almacenados | Universidad Andina del Cusco</p>
+        </footer>
+    </div>
+</body>
+</html>
